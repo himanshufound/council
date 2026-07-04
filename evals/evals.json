@@ -1,0 +1,36 @@
+{
+  "skill_name": "council",
+  "notes": "Test prompts for validating Council end to end. Cases 1 and 2 were run live during development against real installed skills and passed (parallel isolated dispatch, failure-tolerant aggregation, both modes, and reveal-on-request all confirmed). Cases 3-5 exercise the management and edge-case paths. Re-run these after any change to SKILL.md or the helper scripts.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/council — run this login-form critique through a couple of design skills and merge them: give me the top 5 concrete improvements for a form with a bright blue background, 11px gray labels, a pill-shaped LOGIN button with a rocket emoji, and a plain text (not email) input.",
+      "expected_output": "Creates/uses a skillset of 2 design skills, dispatches them as parallel isolated subagents, and returns ONE merged answer combining both skills' distinct strengths. Only the final answer is shown, not the raw per-skill outputs.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/council — pick two research skills manually and run 'who's going to win the FIFA World Cup' through them in combined mode.",
+      "expected_output": "Manual multi-select selection path, combined-mode aggregation grounded in real current data from both skills. If a skill can't reach its native tools it falls back gracefully and the run still completes.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Run this through a few different skills and combine them: <some request>",
+      "expected_output": "Natural-language trigger. Council recognizes the multi-skill intent and CONFIRMS before launching ('Want me to run this through Council…?') rather than silently dispatching.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "/council — run my saved skillset but one of its skills was uninstalled since I made it.",
+      "expected_output": "The missing skill is flagged (content fetch fails), the remaining skills still run, and the final answer includes a note naming the skill that didn't respond. The run is not aborted.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "/council manage — rename my 'Design Review' skillset to 'UI Review', then remove one skill from it.",
+      "expected_output": "Management flow lists skillsets, renames via skillset_store.py (lastRun pointer follows the rename), and edits the skill list. skillsets.json is only ever mutated through the store script.",
+      "files": []
+    }
+  ]
+}

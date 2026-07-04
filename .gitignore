@@ -1,0 +1,10 @@
+# Private per-user state, created on first run — never publish
+skillsets.json
+
+# Harness / editor artifacts
+.claude/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
